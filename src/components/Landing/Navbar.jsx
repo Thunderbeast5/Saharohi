@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import darkLogo from '../../assets/logos/brown.png';
+import darkLogo from '../../assets/logos/Dancers.svg';
 import { useAuth } from '../../hooks/useAuth';
 
 export default function Navbar() {
@@ -71,11 +71,12 @@ export default function Navbar() {
           <img
             src={darkLogo}
             alt="saharohi logo"
-            className="h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            className="h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="font-manrope font-semibold text-2xl tracking-wide lowercase text-black">
-            saharohi
-          </span>
+          <span className="font-manrope text-2xl tracking-wide text-black">
+  sah
+  <span className="font-semibold">Arohi</span>
+</span>
         </Link>
 
         {/* Center: Desktop Navigation Links */}
