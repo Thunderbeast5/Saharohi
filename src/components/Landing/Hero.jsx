@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Navbar from './Navbar';
 import heroImage1 from '../../assets/real_hero.png';
-import heroImage2 from '../../assets/real_hero.png'; // Update with your 2nd image path
+import heroImage2 from '../../assets/real_hero_2.png'; // Update with your 2nd image path
 import heroImage3 from '../../assets/real_hero.png'; // Update with your 3rd image path
 
 const Hero = () => {
