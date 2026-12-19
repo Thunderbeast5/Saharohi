@@ -35,9 +35,10 @@ const Footer = ({ reveal = false }) => {
 
   return (
     <footer
+      id="contact"
       className={
         reveal
-          ? 'sticky bottom-0 z-0 w-full bg-[#6E310E] -mt-12 pt-28 pb-8 px-6 md:px-12 text-[#FAF4EE] overflow-hidden'
+          ? 'sticky bottom-0 z-0 w-full scroll-mt-20 bg-[#6E310E] -mt-12 pt-28 pb-8 px-6 md:px-12 text-[#FAF4EE] overflow-hidden'
           : 'relative w-full bg-[#6E310E] rounded-t-3xl md:rounded-t-[3rem] pt-16 pb-8 px-6 md:px-12 text-[#FAF4EE] overflow-hidden'
       }
     >

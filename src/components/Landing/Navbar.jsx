@@ -216,12 +216,22 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', updateScrollState);
   }, []);
 
+  const scrollToFooter = () => {
+    window.scrollTo({
+      top: document.documentElement.scrollHeight,
+      behavior: 'smooth',
+    });
+  };
+
   useEffect(() => {
     if (location.pathname !== '/') return;
 
-    if (location.hash) {
+    if (location.hash === '#contact') {
+      requestAnimationFrame(scrollToFooter);
+    } else if (location.hash) {
       document.getElementById(location.hash.slice(1))?.scrollIntoView({
         behavior: 'smooth',
+        block: 'start',
       });
     } else {
       window.scrollTo({ top: 0, behavior: 'auto' });
@@ -231,6 +241,18 @@ export default function Navbar() {
   const handleHomeClick = () => {
     if (location.pathname === '/' && !location.hash) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const handleNavClick = (link, e) => {
+    if (link.href === '/') {
+      handleHomeClick();
+    } else if (link.href === '/#contact' && location.pathname === '/') {
+      e.preventDefault();
+      if (window.location.hash !== '#contact') {
+        window.history.replaceState(null, '', '/#contact');
+      }
+      scrollToFooter();
     }
   };
 
@@ -286,7 +308,7 @@ export default function Navbar() {
             <Link
               key={link.name}
               to={link.href}
-              onClick={link.href === '/' ? handleHomeClick : undefined}
+              onClick={(e) => handleNavClick(link, e)}
               className="text-[16px] font-medium text-neutral-700 hover:text-[#8D4624] transition-colors duration-200 whitespace-nowrap"
             >
               {link.name}
@@ -353,9 +375,9 @@ export default function Navbar() {
               <Link
                 key={link.name}
                 to={link.href}
-                onClick={() => {
+                onClick={(e) => {
                   setMobileMenuOpen(false);
-                  if (link.href === '/') handleHomeClick();
+                  handleNavClick(link, e);
                 }}
                 className="text-base font-medium text-neutral-800 hover:text-[#8D4624] py-1 transition-colors"
               >
