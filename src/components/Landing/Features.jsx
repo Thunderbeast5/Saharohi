@@ -1,28 +1,32 @@
 import React from 'react';
-import { TbHeartHandshake, TbBrain, TbPlant } from 'react-icons/tb';
+import {
+  TbSparkles,
+  TbUsersGroup,
+  TbShare,
+} from 'react-icons/tb';
 
 const Features = () => {
   const features = [
     {
-      title: "Smart Mentor Matching",
-      description: "Connect with experienced entrepreneurs who understand your journey and can guide your growth.",
-      icon: <TbHeartHandshake className="text-4xl text-[#8D4624]" />
+      title: 'AI Flyer Maker',
+      description: 'Create attractive posters and promotional flyers.',
+      icon: <TbSparkles className="text-4xl text-[#8D4624]" />,
     },
     {
-      title: "AI Business Coach",
-      description: "Get personalized business advice and insights powered by AI to make smarter decisions.",
-      icon: <TbBrain className="text-4xl text-[#8D4624]" />
+      title: 'Business Community',
+      description: 'Connect with buyers, sellers and other entrepreneurs.',
+      icon: <TbUsersGroup className="text-4xl text-[#8D4624]" />,
     },
     {
-      title: "Growth & Funding Opportunities",
-      description: "Discover grants, incubators, and funding opportunities tailored to women entrepreneurs.",
-      icon: <TbPlant className="text-4xl text-[#8D4624]" />
-    }
+      title: 'Social Media Support',
+      description: 'Create posts, captions and marketing messages.',
+      icon: <TbShare className="text-4xl text-[#8D4624]" />,
+    },
   ];
 
   return (
     <section
-      id="features"
+      id="what-we-offer"
       className="relative w-full scroll-mt-20 py-24 px-6 md:px-12 bg-white overflow-hidden flex justify-center"
     >
       {/* Soft warm glow behind cards */}
@@ -31,7 +35,7 @@ const Features = () => {
       <div className="relative z-10 max-w-6xl w-full flex flex-col items-center">
         <div className="flex flex-col items-center text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-normal italic font-playfair text-[#8D4624] drop-shadow-sm mb-6 tracking-tight">
-            Everything You Need to Succeed
+            What We Offer
           </h2>
 
           <div className="h-1 bg-gradient-to-r from-[#8D4624] to-[#C87A54] rounded-full mb-8 shadow-sm w-24"></div>
