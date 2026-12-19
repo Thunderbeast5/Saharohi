@@ -6,7 +6,7 @@ const Hero = () => {
   return (
     <div className="relative w-full h-screen overflow-hidden">
       <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        className="absolute inset-0 z-[1] bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroImage})` }}
       />
 

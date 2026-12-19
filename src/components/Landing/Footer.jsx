@@ -1,79 +1,200 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { FaInstagram, FaLinkedinIn, FaTwitter } from 'react-icons/fa';
-import { FiMail } from 'react-icons/fi';
-import logo from '../../assets/logos/white.png';
+import { FiMail, FiSend } from 'react-icons/fi';
+import logo from '../../assets/logos/Dancers-White.svg';
 
-const Footer = () => {
+const Footer = ({ reveal = false }) => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: '',
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      return;
+    }
+
+    const subject = encodeURIComponent(`Message from ${formData.name} via Saharohi`);
+    const body = encodeURIComponent(
+      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
+    );
+    window.location.href = `mailto:saharohi.in@gmail.com?subject=${subject}&body=${body}`;
+
+    setSubmitted(true);
+    setFormData({ name: '', email: '', message: '' });
+    setTimeout(() => setSubmitted(false), 4000);
+  };
+
   return (
-    <footer className="w-full bg-[#8D4624] rounded-t-3xl md:rounded-t-[3rem] pt-16 pb-8 px-6 md:px-12 text-[#FAF4EE] relative overflow-hidden">
+    <footer
+      className={
+        reveal
+          ? 'sticky bottom-0 z-0 w-full bg-[#6E310E] -mt-12 pt-28 pb-8 px-6 md:px-12 text-[#FAF4EE] overflow-hidden'
+          : 'relative w-full bg-[#6E310E] rounded-t-3xl md:rounded-t-[3rem] pt-16 pb-8 px-6 md:px-12 text-[#FAF4EE] overflow-hidden'
+      }
+    >
       {/* Warm ambient glow */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#C87A54] opacity-25 blur-[120px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/3"></div>
+      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#C87A54] opacity-20 blur-[120px] rounded-full pointer-events-none -translate-y-1/2 translate-x-1/3"></div>
 
       <div className="max-w-6xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 mb-16">
-          <div className="md:col-span-5 flex flex-col items-start">
-            <div className="flex items-center gap-3 mb-6 cursor-pointer">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 mb-8 items-start">
+          {/* Brand Column */}
+          <div className="md:col-span-4 flex flex-col items-start">
+            <div className="flex items-center gap-3 mb-4 cursor-pointer">
               <img
                 src={logo}
-                alt="sarahi emblem"
-                className="h-12 w-auto object-contain opacity-100"
+                alt="saharohi emblem"
+                className="h-14 w-auto object-contain opacity-100"
               />
-              <span className="text-2xl font-semibold tracking-[0.22em] text-white lowercase">saharohi</span>
+              <span className="text-2xl tracking-wide text-white font-normal">
+                sah<strong className="font-bold">Arohi</strong>
+              </span>
             </div>
-            <p className="text-[#FAF4EE]/90 text-base leading-relaxed mb-6 max-w-sm">
+            <p className="text-[#FAF4EE]/90 text-sm leading-relaxed mb-5 max-w-sm">
               An AI-powered digital ecosystem empowering women to turn their passions into sustainable, scalable enterprises.
             </p>
-          </div>
 
-          <div className="md:col-span-2">
-            <h4 className="font-playfair italic text-xl text-[#FAF4EE] mb-6 tracking-wide">Platform</h4>
-            <ul className="space-y-4 text-sm text-[#FAF4EE]/80">
-              <li><a href="/aboutus" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">About Us</a></li>
-              <li><a href="/dashboard" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">AI Business Coach</a></li>
-              <li><a href="#" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Find a Mentor</a></li>
-              <li><a href="/enterprise/store" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Enterprise Shop</a></li>
-            </ul>
-          </div>
-
-          <div className="md:col-span-2">
-            <h4 className="font-playfair italic text-xl text-[#FAF4EE] mb-6 tracking-wide">Resources</h4>
-            <ul className="space-y-4 text-sm text-[#FAF4EE]/80">
-              <li><a href="#" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Funding & Grants</a></li>
-              <li><a href="#" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Community Forum</a></li>
-              <li><a href="#" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Help Center</a></li>
-              <li><a href="#" className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300">Success Stories</a></li>
-            </ul>
-          </div>
-
-          <div className="md:col-span-3">
-            <h4 className="font-playfair italic text-xl text-[#FAF4EE] mb-6 tracking-wide">Connect</h4>
-
-            <a href="mailto:hello@sarahi.com" className="flex items-center gap-3 text-sm text-[#FAF4EE]/90 mb-8 hover:text-white transition-colors group">
-              <div className="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 transition-colors">
-                <FiMail className="text-base text-[#FAF4EE]" />
-              </div>
-              <span>hello@sarahi.com</span>
-            </a>
-
-            <div className="flex items-center gap-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[#FAF4EE] hover:bg-white hover:text-[#8D4624] hover:border-transparent transition-all duration-300 hover:-translate-y-1">
-                <FaInstagram className="text-lg" />
+            <div className="flex items-center gap-3">
+              <a
+                href="#"
+                aria-label="Instagram"
+                className="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[#FAF4EE] hover:bg-white hover:text-[#6E310E] hover:border-transparent transition-all duration-300 hover:-translate-y-1"
+              >
+                <FaInstagram className="text-base" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[#FAF4EE] hover:bg-white hover:text-[#8D4624] hover:border-transparent transition-all duration-300 hover:-translate-y-1">
-                <FaLinkedinIn className="text-lg" />
+              <a
+                href="#"
+                aria-label="LinkedIn"
+                className="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[#FAF4EE] hover:bg-white hover:text-[#6E310E] hover:border-transparent transition-all duration-300 hover:-translate-y-1"
+              >
+                <FaLinkedinIn className="text-base" />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[#FAF4EE] hover:bg-white hover:text-[#8D4624] hover:border-transparent transition-all duration-300 hover:-translate-y-1">
-                <FaTwitter className="text-lg" />
+              <a
+                href="#"
+                aria-label="Twitter"
+                className="w-9 h-9 rounded-full bg-white/10 border border-white/15 flex items-center justify-center text-[#FAF4EE] hover:bg-white hover:text-[#6E310E] hover:border-transparent transition-all duration-300 hover:-translate-y-1"
+              >
+                <FaTwitter className="text-base" />
               </a>
             </div>
+          </div>
+
+          {/* Platform Links Column */}
+          <div className="md:col-span-2">
+            <h4 className="font-playfair italic text-xl text-[#FAF4EE] mb-4 tracking-wide">
+              Platform
+            </h4>
+            <ul className="space-y-3 text-sm text-[#FAF4EE]/80">
+              <li>
+                <a
+                  href="#about"
+                  className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300"
+                >
+                  About
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#what-we-offer"
+                  className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300"
+                >
+                  Features
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#upcoming"
+                  className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300"
+                >
+                  Upcoming
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Contact Column */}
+          <div className="md:col-span-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h4 className="font-playfair italic text-xl text-[#FAF4EE] tracking-wide">
+                Contact
+              </h4>
+              <a
+                href="mailto:saharohi.in@gmail.com"
+                className="flex items-center gap-2 text-sm text-[#FAF4EE]/90 hover:text-white transition-colors group"
+              >
+                <FiMail className="text-base text-[#FAF4EE]" />
+                <span>saharohi.in@gmail.com</span>
+              </a>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-2">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Your Name"
+                  required
+                  className="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-[#FAF4EE]/60 focus:outline-none focus:border-white/50 focus:bg-white/15 transition-all"
+                />
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="Your Email"
+                  required
+                  className="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-[#FAF4EE]/60 focus:outline-none focus:border-white/50 focus:bg-white/15 transition-all"
+                />
+              </div>
+
+              <textarea
+                name="message"
+                rows="2"
+                value={formData.message}
+                onChange={handleChange}
+                placeholder="Write your message..."
+                required
+                className="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/20 text-sm text-white placeholder-[#FAF4EE]/60 focus:outline-none focus:border-white/50 focus:bg-white/15 transition-all resize-none"
+              />
+
+              <div className="flex items-center gap-3 pt-0.5">
+                <button
+                  type="submit"
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#FAF4EE] text-[#6E310E] text-sm font-semibold hover:bg-white transition-all duration-300 shadow-sm cursor-pointer"
+                >
+                  <span>Send Message</span>
+                  <FiSend className="text-sm" />
+                </button>
+
+                {submitted && (
+                  <span className="text-xs text-[#FAF4EE]/90">
+                    Opening email client...
+                  </span>
+                )}
+              </div>
+            </form>
           </div>
         </div>
 
-        <div className="pt-8 border-t border-white/15 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#FAF4EE]/75">
-          <p>© 2026 sarahi. All rights reserved.</p>
+        <div className="pt-5 border-t border-white/15 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-[#FAF4EE]/75">
+          <p>© 2026 sahArohi. All rights reserved.</p>
           <div className="flex gap-6">
-            <a href="#" className="hover:text-white hover:underline transition-all">Privacy Policy</a>
-            <a href="#" className="hover:text-white hover:underline transition-all">Terms of Service</a>
+            <a href="#" className="hover:text-white hover:underline transition-all">
+              Privacy Policy
+            </a>
+            <a href="#" className="hover:text-white hover:underline transition-all">
+              Terms of Service
+            </a>
           </div>
         </div>
       </div>
