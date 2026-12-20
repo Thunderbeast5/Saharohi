@@ -48,7 +48,7 @@ const Hero = () => {
       {/* Solid opaque backing so the sticky reveal footer never shows through */}
       <div className="absolute inset-0 z-[1] bg-[#FAF4EE]" />
 
-      {/* Background Image Slides: previous stays fully opaque underneath while next fades in */}
+      {/* Background Image Slides */}
       {slides.map((image, index) => (
         <div
           key={index}
@@ -75,7 +75,7 @@ const Hero = () => {
         </h1>
       </div>
 
-      {/* Left / Right Navigation Arrows (Visible on Hover) */}
+      {/* Left / Right Navigation Arrows */}
       <button
         type="button"
         onClick={prevSlide}

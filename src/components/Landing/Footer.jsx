@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FaInstagram, FaLinkedinIn, FaTwitter } from 'react-icons/fa';
 import { FiMail, FiSend } from 'react-icons/fi';
+import emailjs from '@emailjs/browser';
 import logo from '../../assets/logos/Dancers-White.svg';
 
 const Footer = ({ reveal = false }) => {
@@ -9,28 +10,70 @@ const Footer = ({ reveal = false }) => {
     email: '',
     message: '',
   });
-  const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionStatus, setSubmissionStatus] = useState(null);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+
+    const name = formData.name.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (!name || !email || !message) {
+      setSubmissionStatus({
+        type: 'error',
+        message: 'Please complete all fields before sending.',
+      });
       return;
     }
 
-    const subject = encodeURIComponent(`Message from ${formData.name} via Saharohi`);
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    );
-    window.location.href = `mailto:saharohi.in@gmail.com?subject=${subject}&body=${body}`;
+    const { VITE_EMAILJS_SERVICE_ID, VITE_EMAILJS_TEMPLATE_ID, VITE_EMAILJS_PUBLIC_KEY } = import.meta.env;
 
-    setSubmitted(true);
-    setFormData({ name: '', email: '', message: '' });
-    setTimeout(() => setSubmitted(false), 4000);
+    if (!VITE_EMAILJS_SERVICE_ID || !VITE_EMAILJS_TEMPLATE_ID || !VITE_EMAILJS_PUBLIC_KEY) {
+      setSubmissionStatus({
+        type: 'error',
+        message: 'The contact form is not configured yet. Please email us directly.',
+      });
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmissionStatus(null);
+
+    try {
+      await emailjs.send(
+        VITE_EMAILJS_SERVICE_ID,
+        VITE_EMAILJS_TEMPLATE_ID,
+        {
+          from_name: name,
+          from_email: email,
+          reply_to: email,
+          subject: `New contact message from ${name}`,
+          message,
+        },
+        { publicKey: VITE_EMAILJS_PUBLIC_KEY }
+      );
+
+      setSubmissionStatus({
+        type: 'success',
+        message: 'Thanks! Your message has been sent.',
+      });
+      setFormData({ name: '', email: '', message: '' });
+    } catch (error) {
+      console.error('Unable to send contact form message:', error);
+      setSubmissionStatus({
+        type: 'error',
+        message: 'We could not send your message. Please try again or email us directly.',
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -171,15 +214,22 @@ const Footer = ({ reveal = false }) => {
               <div className="flex items-center gap-3 pt-0.5">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#FAF4EE] text-[#6E310E] text-sm font-semibold hover:bg-white transition-all duration-300 shadow-sm cursor-pointer"
+                  disabled={isSubmitting}
+                  className="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-[#FAF4EE] text-[#6E310E] text-sm font-semibold hover:bg-white disabled:opacity-60 disabled:cursor-not-allowed transition-all duration-300 shadow-sm cursor-pointer"
                 >
-                  <span>Send Message</span>
-                  <FiSend className="text-sm" />
+                  <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
+                  {!isSubmitting && <FiSend className="text-sm" />}
                 </button>
 
-                {submitted && (
-                  <span className="text-xs text-[#FAF4EE]/90">
-                    Opening email client...
+                {submissionStatus && (
+                  <span
+                    role="status"
+                    aria-live="polite"
+                    className={`text-xs ${
+                      submissionStatus.type === 'error' ? 'text-red-200' : 'text-[#FAF4EE]/90'
+                    }`}
+                  >
+                    {submissionStatus.message}
                   </span>
                 )}
               </div>

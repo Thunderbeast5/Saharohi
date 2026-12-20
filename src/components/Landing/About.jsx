@@ -4,17 +4,29 @@ const About = () => {
   return (
     <section
       id="about"
-      className="relative w-full scroll-mt-20 py-24 px-6 md:px-12 bg-white overflow-hidden flex justify-center"
+      className="relative z-10 -mt-20 w-full scroll-mt-20 pt-28 pb-24 px-6 md:px-12 overflow-hidden flex justify-center"
     >
+      {/* 1. Feathered gradient ONLY across the top 80px overlap */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-transparent via-white/40 to-white"
+      />
+
+      {/* 2. Solid white background starting strictly AFTER the 80px overlap */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-20 bottom-0 bg-white"
+      />
+
       {/* Soft warm glow behind content */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#8D4624] blur-[140px] rounded-full pointer-events-none opacity-5"></div>
+      <div className="absolute top-24 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#8D4624] blur-[140px] rounded-full pointer-events-none opacity-5" />
 
       <div className="relative z-10 max-w-4xl flex flex-col items-center text-center">
         <h2 className="text-3xl md:text-5xl font-normal italic font-playfair text-[#8D4624] drop-shadow-sm mb-6 tracking-tight">
           About Saharohi
         </h2>
 
-        <div className="h-1 bg-gradient-to-r from-[#8D4624] to-[#C87A54] rounded-full mb-10 shadow-sm w-24"></div>
+        <div className="h-1 bg-gradient-to-r from-[#8D4624] to-[#C87A54] rounded-full mb-10 shadow-sm w-24" />
 
         <div className="text-[#4A3228] text-lg md:text-xl font-medium leading-relaxed space-y-6">
           <p>
