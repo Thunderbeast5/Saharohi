@@ -4,7 +4,7 @@ const About = () => {
   return (
     <section
       id="about"
-      className="relative z-10 -mt-20 w-full scroll-mt-20 pt-28 pb-24 px-6 md:px-12 overflow-hidden flex justify-center"
+      className="relative z-10 -mt-20 w-full scroll-mt-20 pt-28 pb-16 px-6 md:px-12 overflow-hidden flex justify-center"
     >
       {/* 1. Feathered gradient ONLY across the top 80px overlap */}
       <div
