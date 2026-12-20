@@ -55,6 +55,8 @@ const EnterpriseStorefront = lazy(() => import('./pages/Enterprise/EnterpriseSto
 function PageLoadingFallback() {
   const { pathname } = useLocation()
   const { currentUser, userRole } = useAuth()
+  if (pathname === '/') return null
+
   const role = userRole || currentUser?.role || localStorage.getItem('userRole') || 'entrepreneur'
   const usesDashboardLayout = pathname !== '/enterprise/store' &&
     !['/', '/signup', '/login', '/aboutus', '/saharohi', '/role-selection'].includes(pathname)
