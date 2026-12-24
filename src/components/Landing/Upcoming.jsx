@@ -85,18 +85,14 @@ const Upcoming = () => {
         'Get instant, personalized help discovering and navigating government schemes, loans, and grants.',
       cardBg: 'bg-[#F8E4D4]',
       ink: '#8D4624',
-      // Government schemes and document assistance
       art: (
         <>
-          {/* Applicant */}
           <Woman
             x={21}
             y={39}
             s={0.8}
             arms="M-11 12Q-16 36 26 30M11 12Q22 20 32 16"
           />
-
-          {/* Assistant */}
           <Woman
             x={99}
             y={39}
@@ -104,8 +100,6 @@ const Upcoming = () => {
             flip
             arms="M-11 12Q-16 36 26 30M11 12Q24 25 54 21"
           />
-
-          {/* Government document */}
           <Line
             d="
               M43 44H77V83H43Z
@@ -115,16 +109,12 @@ const Upcoming = () => {
               M60 9L76 13L60 17
             "
           />
-
-          {/* Government building */}
           <path
             d="
               M34 34L60 21L86 34Z
               M34 36H86V39H34Z
             "
           />
-
-          {/* Document seal */}
           <circle cx="67" cy="75" r="3" />
         </>
       ),
@@ -135,17 +125,13 @@ const Upcoming = () => {
         'Connect directly with experienced mentors for one-on-one guidance tailored to your business stage and goals.',
       cardBg: 'bg-[#F2E5DC]',
       ink: '#6E310E',
-      // Experienced artisan teaching another woman
       art: (
         <>
-          {/* Mentor */}
           <Woman
             x={20}
             y={23}
             arms="M-11 12Q-17 39 24 42M11 12Q25 28 51 37"
           />
-
-          {/* Learner */}
           <Woman
             x={99}
             y={30}
@@ -153,12 +139,8 @@ const Upcoming = () => {
             flip
             arms="M-11 12Q-16 40 21 42M11 12Q25 18 36 39"
           />
-
-          {/* Pottery */}
           <Pot x={46} y={78} s={0.95} />
           <Pot x={74} y={78} s={0.84} />
-
-          {/* Work table */}
           <Line
             d="
               M32 81H88
@@ -174,36 +156,36 @@ const Upcoming = () => {
   return (
     <section
       id="upcoming"
-      className="relative z-20 w-full scroll-mt-20 py-16 px-6 md:px-12 bg-white rounded-b-3xl md:rounded-b-[3rem] shadow-[0_20px_50px_rgba(0,0,0,0.12)] overflow-hidden flex justify-center"
+      className="relative z-20 w-full scroll-mt-20 py-12 sm:py-16 px-4 sm:px-6 md:px-12 bg-white rounded-b-2xl sm:rounded-b-3xl md:rounded-b-[3rem] shadow-[0_20px_50px_rgba(0,0,0,0.12)] overflow-hidden flex justify-center"
     >
       {/* Soft warm glow behind cards */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#8D4624] blur-[140px] rounded-full pointer-events-none opacity-5"></div>
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[480px] md:w-[600px] h-[320px] sm:h-[480px] md:h-[600px] bg-[#8D4624] blur-[110px] md:blur-[140px] rounded-full pointer-events-none opacity-5" />
 
       <div className="relative z-10 max-w-5xl w-full flex flex-col items-center">
-        <div className="flex flex-col items-center text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-normal italic font-playfair text-[#8D4624] drop-shadow-sm mb-6 tracking-tight">
+        <div className="flex flex-col items-center text-center mb-10 sm:mb-14 md:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal italic font-playfair text-[#8D4624] drop-shadow-sm mb-4 sm:mb-6 tracking-tight">
             Upcoming
           </h2>
 
-          <div className="h-1 bg-gradient-to-r from-[#8D4624] to-[#C87A54] rounded-full mb-8 shadow-sm w-24"></div>
+          <div className="h-1 bg-gradient-to-r from-[#8D4624] to-[#C87A54] rounded-full mb-5 sm:mb-8 shadow-sm w-20 sm:w-24" />
 
-          <p className="text-[#4A3228] text-lg max-w-2xl font-medium opacity-85">
+          <p className="text-[#4A3228] text-base sm:text-lg max-w-2xl font-medium opacity-85 px-2">
             New capabilities we are building to support your entrepreneurial journey
           </p>
         </div>
 
         {/* 2 Cards styled to match Features with the remaining Warli SVGs */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 md:gap-7 w-full">
           {upcomingFeatures.map((item) => (
             <div
               key={item.title}
               style={{ color: item.ink }}
-              className={`relative overflow-hidden ${item.cardBg} rounded-3xl border border-[#8D4624]/15 p-8 min-h-[270px] flex flex-col justify-start transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl group`}
+              className={`relative overflow-hidden ${item.cardBg} rounded-2xl sm:rounded-3xl border border-[#8D4624]/15 p-6 sm:p-7 md:p-8 min-h-[225px] sm:min-h-[250px] md:min-h-[270px] flex flex-col justify-start transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl group`}
             >
               {/* Soft White Radial Circle Behind Illustration */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-4 bottom-2 w-44 h-44 rounded-full bg-gradient-to-br from-white/15 via-white/70 to-white/15 transition-transform duration-700 group-hover:scale-110"
+                className="pointer-events-none absolute -right-3 bottom-2 w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 rounded-full bg-gradient-to-br from-white/15 via-white/70 to-white/15 transition-transform duration-700 group-hover:scale-110"
               />
 
               {/* Warli SVG Illustration */}
@@ -212,18 +194,18 @@ const Upcoming = () => {
                 viewBox="0 0 120 120"
                 fill="currentColor"
                 aria-hidden="true"
-                className="pointer-events-none absolute right-4 bottom-3 w-44 h-44 opacity-80 transition-all duration-500 group-hover:scale-105 group-hover:-translate-y-1.5 group-hover:opacity-100"
+                className="pointer-events-none absolute right-2.5 sm:right-4 bottom-2.5 sm:bottom-3 w-32 h-32 sm:w-40 sm:h-40 md:w-44 md:h-44 opacity-80 transition-all duration-500 group-hover:scale-105 group-hover:-translate-y-1.5 group-hover:opacity-100"
               >
                 {item.art}
               </svg>
 
               {/* Title & Description */}
-              <div className="relative z-10 max-w-[65%]">
-                <h3 className="text-2xl font-bold text-[#6E310E] mb-3 tracking-tight">
+              <div className="relative z-10 max-w-[68%] sm:max-w-[66%] md:max-w-[65%]">
+                <h3 className="text-xl sm:text-2xl font-bold text-[#6E310E] mb-2 sm:mb-3 tracking-tight">
                   {item.title}
                 </h3>
 
-                <p className="text-[#4A3228]/90 text-base leading-relaxed">
+                <p className="text-[#4A3228]/90 text-sm sm:text-base leading-relaxed">
                   {item.description}
                 </p>
               </div>

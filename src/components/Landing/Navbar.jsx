@@ -272,9 +272,7 @@ export default function Navbar() {
       fill="currentColor"
       aria-hidden="true"
     >
-      {/* Head & Hair Silhouette *\/}
       <path d="M12 3.25c-2.62 0-4.75 2.02-4.75 4.65 0 1.48-.32 2.9-.86 4.02-.22.45.11.98.61.98h1.58a4.23 4.23 0 006.84 0H17c.5 0 .83-.53.61-.98-.54-1.12-.86-2.54-.86-4.02 0-2.63-2.13-4.65-4.75-4.65z" />
-      {/* Shoulders *\/}
       <path d="M5.25 19.25a6.75 6.75 0 0113.5 0 .75.75 0 01-.75.75H6a.75.75 0 01-.75-.75z" />
     </svg>
   );
@@ -283,33 +281,40 @@ export default function Navbar() {
   return (
     <header
       className={`fixed top-0 z-50 w-full transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/85 backdrop-blur-md shadow-sm border-b border-neutral-200/50 py-0'
-          : 'bg-transparent py-2'
+        isScrolled || mobileMenuOpen
+          ? 'bg-white/90 backdrop-blur-md shadow-sm border-b border-neutral-200/50 py-0'
+          : 'bg-transparent py-1.5 sm:py-2'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 h-20 grid grid-cols-2 md:grid-cols-3 items-center">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-8 h-16 sm:h-20 grid grid-cols-2 md:grid-cols-3 items-center">
         {/* Left: Brand Logo & Title */}
-        <Link to="/" onClick={handleHomeClick} className="flex items-center gap-2.5 group justify-self-start">
+        <Link
+          to="/"
+          onClick={() => {
+            setMobileMenuOpen(false);
+            handleHomeClick();
+          }}
+          className="flex items-center gap-2 sm:gap-2.5 group justify-self-start"
+        >
           <img
             src={darkLogo}
             alt="saharohi logo"
-            className="h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            className="h-10 sm:h-12 md:h-14 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
           />
-          <span className="font-manrope text-2xl tracking-wide text-black">
+          <span className="font-manrope text-xl sm:text-2xl tracking-wide text-black">
             sah
             <span className="font-semibold">Arohi</span>
           </span>
         </Link>
 
-        {/* Center: Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center justify-center gap-8 justify-self-center">
+        {/* Center: Desktop & Tablet Navigation Links */}
+        <nav className="hidden md:flex items-center justify-center gap-5 lg:gap-8 justify-self-center">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               to={link.href}
               onClick={(e) => handleNavClick(link, e)}
-              className="text-[16px] font-medium text-neutral-700 hover:text-[#8D4624] transition-colors duration-200 whitespace-nowrap"
+              className="text-[15px] lg:text-[16px] font-medium text-neutral-700 hover:text-[#8D4624] transition-colors duration-200 whitespace-nowrap"
             >
               {link.name}
             </Link>
@@ -351,8 +356,9 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="p-2 rounded-lg text-black hover:bg-neutral-100 transition-colors focus:outline-none"
+            className="p-2 rounded-lg text-black hover:bg-neutral-100/80 transition-colors focus:outline-none cursor-pointer"
             aria-label="Toggle Navigation Menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
               <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -369,8 +375,8 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-neutral-200/60 bg-white/95 backdrop-blur-md px-6 py-6 shadow-xl">
-          <div className="flex flex-col gap-4">
+        <div className="md:hidden border-t border-neutral-200/60 bg-white/95 backdrop-blur-md px-5 py-5 shadow-xl">
+          <div className="flex flex-col gap-3">
             {navLinks.map((link) => (
               <Link
                 key={link.name}
@@ -379,7 +385,7 @@ export default function Navbar() {
                   setMobileMenuOpen(false);
                   handleNavClick(link, e);
                 }}
-                className="text-base font-medium text-neutral-800 hover:text-[#8D4624] py-1 transition-colors"
+                className="text-base font-medium text-neutral-800 hover:text-[#8D4624] py-1.5 transition-colors"
               >
                 {link.name}
               </Link>
