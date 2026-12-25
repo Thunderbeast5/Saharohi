@@ -14,7 +14,7 @@ const Signup = lazy(() => import('./pages/Signup'))
 const Login = lazy(() => import('./pages/Login'))
 const RoleSelection = lazy(() => import('./pages/RoleSelection'))
 import ProtectedRoute from './components/ProtectedRoute'
-const AboutUs = lazy(() => import('./pages/AboutUs'))
+const AboutPage = lazy(() => import('./pages/AboutPage'))
 const Saharohi = lazy(() => import('./pages/SaharohiAI/Saharohi'))
 
 
@@ -96,7 +96,7 @@ function App() {
          
             <Route path="/signup" element={<Signup />} />
             <Route path="/login" element={<Login />} />
-            <Route path="/aboutus" element={<AboutUs />} />
+            <Route path="/aboutus" element={<AboutPage />} />
             <Route path="/saharohi" element={<Saharohi />} />
             <Route path="/dashboard" element={
               <ProtectedRoute>
