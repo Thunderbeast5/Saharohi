@@ -185,10 +185,11 @@ const Features = () => {
   ];
 
   return (
-    <section
-      id="what-we-offer"
-      className="relative w-full scroll-mt-20 py-12 sm:py-16 px-4 sm:px-6 md:px-12 bg-white overflow-hidden flex justify-center"
-    >
+    // In Features.jsx — add z-30 to <section>
+<section
+  id="what-we-offer"
+  className="relative z-30 w-full scroll-mt-20 py-12 sm:py-16 px-4 sm:px-6 md:px-12 bg-white overflow-hidden flex justify-center"
+>
       {/* Soft warm glow behind cards */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[480px] md:w-[600px] h-[320px] sm:h-[480px] md:h-[600px] bg-[#8D4624] blur-[110px] md:blur-[140px] rounded-full pointer-events-none opacity-5" />
 

@@ -154,10 +154,11 @@ const Upcoming = () => {
   ];
 
   return (
-    <section
-      id="upcoming"
-      className="relative z-20 w-full scroll-mt-20 py-12 sm:py-16 px-4 sm:px-6 md:px-12 bg-white rounded-b-2xl sm:rounded-b-3xl md:rounded-b-[3rem] shadow-[0_20px_50px_rgba(0,0,0,0.12)] overflow-hidden flex justify-center"
-    >
+   // In Upcoming.jsx — add -mt-px to eliminate any 1px sub-pixel hairline
+<section
+  id="upcoming"
+  className="relative z-20 -mt-px w-full scroll-mt-20 py-12 sm:py-16 px-4 sm:px-6 md:px-12 bg-white rounded-b-2xl sm:rounded-b-3xl md:rounded-b-[3rem] shadow-[0_20px_50px_rgba(0,0,0,0.12)] overflow-hidden flex justify-center"
+>
       {/* Soft warm glow behind cards */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[480px] md:w-[600px] h-[320px] sm:h-[480px] md:h-[600px] bg-[#8D4624] blur-[110px] md:blur-[140px] rounded-full pointer-events-none opacity-5" />
 
