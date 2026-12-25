@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FaInstagram, FaLinkedinIn, FaTwitter } from 'react-icons/fa';
 import { FiMail, FiSend } from 'react-icons/fi';
 import emailjs from '@emailjs/browser';
@@ -138,28 +139,28 @@ const Footer = ({ reveal = false }) => {
             </h4>
             <ul className="flex flex-wrap sm:flex-col gap-x-5 gap-y-2.5 sm:space-y-3 sm:gap-0 text-sm text-[#FAF4EE]/80">
               <li>
-                <a
-                  href="#about"
+                <Link
+                  to="/#about"
                   className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300"
                 >
                   About
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#what-we-offer"
+                <Link
+                  to="/#what-we-offer"
                   className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300"
                 >
                   Features
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#upcoming"
+                <Link
+                  to="/#upcoming"
                   className="hover:text-white hover:translate-x-1 inline-block transition-all duration-300"
                 >
                   Upcoming
-                </a>
+                </Link>
               </li>
             </ul>
           </div>

@@ -1,4 +1,6 @@
 import React from 'react';
+import Navbar from '../components/Landing/Navbar';
+import Footer from '../components/Landing/Footer';
 
 // ===============================
 // Reusable Warli SVG Elements
@@ -171,11 +173,11 @@ function WarliFrieze() {
 // About Component
 // ===============================
 
-const AboutPage = () => {
+const AboutContent = () => {
   return (
     <section
       id="about"
-      className="relative z-10 -mt-12 sm:-mt-16 md:-mt-20 w-full scroll-mt-20 overflow-x-clip"
+      className="relative z-10 w-full scroll-mt-20 overflow-clip rounded-b-2xl sm:rounded-b-3xl md:rounded-b-[3rem]"
     >
       {/* 1. Feathered gradient ONLY across the top overlap */}
       <div
@@ -367,6 +369,18 @@ const AboutPage = () => {
         </div>
       </div>
     </section>
+  );
+};
+
+const AboutPage = () => {
+  return (
+    <div className="min-h-screen overflow-x-clip">
+      <Navbar />
+      <div className="relative z-10">
+        <AboutContent />
+      </div>
+      <Footer reveal />
+    </div>
   );
 };
 

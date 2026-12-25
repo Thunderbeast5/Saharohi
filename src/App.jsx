@@ -59,7 +59,7 @@ function PageLoadingFallback() {
 
   const role = userRole || currentUser?.role || localStorage.getItem('userRole') || 'entrepreneur'
   const usesDashboardLayout = pathname !== '/enterprise/store' &&
-    !['/', '/signup', '/login', '/aboutus', '/saharohi', '/role-selection'].includes(pathname)
+    !['/', '/signup', '/login', '/about', '/aboutus', '/saharohi', '/role-selection'].includes(pathname)
 
   if (!usesDashboardLayout) {
     return (
@@ -96,6 +96,7 @@ function App() {
          
             <Route path="/signup" element={<Signup />} />
             <Route path="/login" element={<Login />} />
+            <Route path="/about" element={<AboutPage />} />
             <Route path="/aboutus" element={<AboutPage />} />
             <Route path="/saharohi" element={<Saharohi />} />
             <Route path="/dashboard" element={
