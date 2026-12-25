@@ -205,6 +205,7 @@ import { useAuth } from '../../hooks/useAuth';
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [activeNav, setActiveNav] = useState('/');
   const location = useLocation();
   const { currentUser, loading } = useAuth();
 
@@ -224,27 +225,73 @@ export default function Navbar() {
   };
 
   useEffect(() => {
-    if (location.pathname !== '/') return;
+    if (location.pathname !== '/') {
+      setActiveNav(location.pathname);
+      window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
+    }
 
     if (location.hash === '#contact') {
+      setActiveNav('/#contact');
       requestAnimationFrame(scrollToFooter);
     } else if (location.hash) {
+      setActiveNav(location.hash === '#about' ? '/about' : `/${location.hash}`);
       document.getElementById(location.hash.slice(1))?.scrollIntoView({
         behavior: 'smooth',
         block: 'start',
       });
     } else {
+      setActiveNav('/');
       window.scrollTo({ top: 0, behavior: 'auto' });
     }
   }, [location.pathname, location.hash]);
 
+  // Track active section while scrolling on Home page
+  useEffect(() => {
+    if (location.pathname !== '/') return;
+
+    const handleScrollSpy = () => {
+      const scrollY = window.scrollY;
+      const vh = window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+
+      if (scrollY + vh >= docHeight - 80) {
+        setActiveNav('/#contact');
+        return;
+      }
+
+      // Position relative to the viewport. offsetTop is wrong here because
+      // the sections sit inside a `relative` wrapper below the Hero.
+      const reached = (id) => {
+        const el = document.getElementById(id);
+        return el && el.getBoundingClientRect().top <= 180;
+      };
+
+      if (reached('upcoming')) {
+        setActiveNav('/#upcoming');
+      } else if (reached('what-we-offer')) {
+        setActiveNav('/#what-we-offer');
+      } else if (reached('about')) {
+        setActiveNav('/about');
+      } else {
+        setActiveNav('/');
+      }
+    };
+
+    window.addEventListener('scroll', handleScrollSpy, { passive: true });
+    return () => window.removeEventListener('scroll', handleScrollSpy);
+  }, [location.pathname]);
+
   const handleHomeClick = () => {
+    setActiveNav('/');
     if (location.pathname === '/' && !location.hash) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   };
 
   const handleNavClick = (link, e) => {
+    setActiveNav(link.href);
+
     if (link.href === '/') {
       handleHomeClick();
     } else if (link.href === '/#contact' && location.pathname === '/') {
@@ -258,7 +305,7 @@ export default function Navbar() {
 
   const navLinks = [
     { name: 'Home', href: '/' },
-    { name: 'About', href: '/#about' },
+    { name: 'About', href: '/about' },
     { name: 'Features', href: '/#what-we-offer' },
     { name: 'Upcoming', href: '/#upcoming' },
     { name: 'Contact', href: '/#contact' },
@@ -309,16 +356,29 @@ export default function Navbar() {
 
         {/* Center: Desktop & Tablet Navigation Links */}
         <nav className="hidden md:flex items-center justify-center gap-5 lg:gap-8 justify-self-center">
-          {navLinks.map((link) => (
-            <Link
-              key={link.name}
-              to={link.href}
-              onClick={(e) => handleNavClick(link, e)}
-              className="text-[15px] lg:text-[16px] font-medium text-neutral-700 hover:text-[#8D4624] transition-colors duration-200 whitespace-nowrap"
-            >
-              {link.name}
-            </Link>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = activeNav === link.href;
+            return (
+              <Link
+                key={link.name}
+                to={link.href}
+                onClick={(e) => handleNavClick(link, e)}
+                className={`relative py-1 text-[15px] lg:text-[16px] font-medium transition-colors duration-200 whitespace-nowrap ${
+                  isActive
+                    ? 'text-[#8D4624]'
+                    : 'text-neutral-700 hover:text-[#8D4624]'
+                }`}
+              >
+                {link.name}
+                <span
+                  aria-hidden="true"
+                  className={`absolute left-0 right-0 -bottom-0.5 h-[2.5px] rounded-full bg-[#8D4624] transition-all duration-300 origin-center ${
+                    isActive ? 'scale-x-100 opacity-100' : 'scale-x-0 opacity-0'
+                  }`}
+                />
+              </Link>
+            );
+          })}
         </nav>
 
         {/* Right: Empty balance spacer on desktop (or Action Buttons when uncommented) */}
@@ -377,19 +437,32 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-neutral-200/60 bg-white/95 backdrop-blur-md px-5 py-5 shadow-xl">
           <div className="flex flex-col gap-3">
-            {navLinks.map((link) => (
-              <Link
-                key={link.name}
-                to={link.href}
-                onClick={(e) => {
-                  setMobileMenuOpen(false);
-                  handleNavClick(link, e);
-                }}
-                className="text-base font-medium text-neutral-800 hover:text-[#8D4624] py-1.5 transition-colors"
-              >
-                {link.name}
-              </Link>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeNav === link.href;
+              return (
+                <Link
+                  key={link.name}
+                  to={link.href}
+                  onClick={(e) => {
+                    setMobileMenuOpen(false);
+                    handleNavClick(link, e);
+                  }}
+                  className={`w-fit relative text-base font-medium py-1.5 transition-colors ${
+                    isActive
+                      ? 'text-[#8D4624]'
+                      : 'text-neutral-800 hover:text-[#8D4624]'
+                  }`}
+                >
+                  {link.name}
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="block h-[2.5px] w-full rounded-full bg-[#8D4624] mt-0.5"
+                    />
+                  )}
+                </Link>
+              );
+            })}
 
             {/*
             {!loading && (
